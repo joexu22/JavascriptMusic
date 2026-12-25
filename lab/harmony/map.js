@@ -60,6 +60,18 @@ const reasons = [
 const letters = "ZXCVBNM,./";
 let slot = 0,
   note = 7;
+// Optional study link with key, mode, role, color and melody indices.
+const preset = /^#(1[01]|[0-9])-([01])-([0-9])-([0-4])-([0-9])$/.exec(
+  location.hash,
+);
+if (preset) {
+  const [key, mode, role, color, melody] = preset.slice(1).map(Number);
+  el("key").selectedIndex = key;
+  el("mood").selectedIndex = mode;
+  el("color").selectedIndex = color;
+  slot = role;
+  note = melody;
+}
 function button(box, html, active, fn, dot = false) {
   const b = document.createElement("button");
   b.innerHTML = html;

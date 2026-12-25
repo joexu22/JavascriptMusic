@@ -1,0 +1,92 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import {
+  lessons,
+  chords,
+  versions,
+  bar,
+  beat,
+  downbeat,
+  beatAt,
+  windowFor,
+  switchTime,
+  slowdown,
+} from "../lab/study/days.js";
+import { inspectHarmony } from "../lab/harmony/theory.js";
+
+test("each study has a unique route, an answer and a playable passage", () => {
+  assert.equal(new Set(lessons.map((l) => l.id)).size, lessons.length);
+  for (const lesson of lessons) {
+    assert.ok(lesson.choices[lesson.answer] && lesson.hint && lesson.reason);
+    for (const [i, v] of versions.entries()) {
+      const { start, end } = windowFor(lesson, v, [256.09, 250.09, 240.161][i]);
+      assert.ok(start >= 0 && end > start);
+    }
+  }
+});
+test("chorus links match the silent map with F held at the top", () => {
+  assert.deepEqual(
+    chords.map((c) => c.label),
+    ["G♭maj7", "Fm7", "E♭m", "A♭", "D♭"],
+  );
+  for (const c of chords) {
+    const [key, mode, slot, color, note] = c.link
+      .split("#")[1]
+      .split("-")
+      .map(Number);
+    const map = inspectHarmony(key, mode, slot, false);
+    assert.equal(map.chord(slot, color).tones, c.tones);
+    assert.equal(map.pitch(map.notes[note].number), "F5");
+    assert.ok(c.at >= lessons[0].start && c.at < lessons[0].end);
+    assert.equal(beatAt(c.at), 0);
+  }
+  for (let i = -4; i < 8; i++)
+    assert.equal(beatAt(downbeat + i * bar + 2 * beat), 2);
+});
+test("edits track a common clock until the lyrical slowdown", () => {
+  const [band, first, lyrical] = versions,
+    ending = lessons.at(-1);
+  assert.equal(switchTime(lessons[4], band, first, 77), 72);
+  assert.equal(switchTime(lessons[4], lyrical, band, 72), 77);
+  assert.equal(switchTime(ending, first, lyrical, 230), 230);
+  assert.equal(switchTime(ending, band, lyrical, slowdown), ending.start - 5);
+  assert.equal(switchTime(ending, lyrical, first, 233), ending.start - 5);
+  assert.equal(switchTime(ending, band, first, 240), 235);
+  assert.equal(windowFor(ending, lyrical, 240.161).end, 240.161);
+});
+test("lab exposes only opted-in recordings via exact local requests", async (t) => {
+  const server = spawn(process.execPath, ["src/lab.js"], {
+    env: {
+      ...process.env,
+      PORT: "0",
+      DAYS_BAND: "package.json",
+      DAYS_FIRST: "",
+      DAYS_LYRICAL: "",
+    },
+  });
+  t.after(() => server.kill());
+  const [line] = await once(server.stdout, "data", {
+    signal: AbortSignal.timeout(5000),
+  });
+  const url = String(line).match(/http:\/\/127.0.0.1:\d+/)[0];
+  const get = (path, headers = { "X-Study": "local" }) =>
+    fetch(url + path, { headers });
+  for (const name of [
+    "index.html",
+    "study.css",
+    "study.js",
+    "player.js",
+    "days.js",
+  ])
+    assert.equal((await get("/study/" + name)).status, 200);
+  const path = "/study/audio/band";
+  assert.equal((await get(path, {})).status, 403);
+  assert.equal((await get(path + "?file=package.json")).status, 404);
+  assert.equal((await get("/study/audio/package.json")).status, 404);
+  assert.equal((await get("/study/audio/first")).status, 204);
+  const response = await get(path);
+  assert.equal(response.headers.get("cache-control"), "no-store");
+  assert.equal((await response.json()).name, "javascriptmusic");
+});

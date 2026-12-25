@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DAYS by FLOW · JavascriptMusic Study</title>
+    <link rel="stylesheet" href="./study.css" />
+    <script type="module" src="./study.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="brand"
+        ><span aria-hidden="true">▂▆▃▇</span> JavascriptMusic</a
+      >
+      <nav>
+        <a href="/">Piano roll</a
+        ><a href="/harmony/index.html" target="_blank" rel="noopener"
+          >Harmony map ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="mast">
+        <div>
+          <small>Song study &nbsp; / &nbsp; 01</small>
+          <h1>DAYS <i>FLOW</i></h1>
+        </div>
+        <dl>
+          <div>
+            <dt>Key</dt>
+            <dd>D♭ major</dd>
+          </div>
+          <div>
+            <dt>Pulse</dt>
+            <dd>126 BPM</dd>
+          </div>
+          <div>
+            <dt>Meter</dt>
+            <dd>4/4</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="layout">
+        <aside>
+          <div class="row">
+            <small>Listening guide</small><span id="count"></span>
+          </div>
+          <progress
+            id="progress"
+            aria-label="Questions answered correctly"
+          ></progress>
+          <nav aria-label="Study topics" id="topics"></nav>
+        </aside>
+        <article>
+          <small id="passage"></small>
+          <h2 id="question" tabindex="-1"></h2>
+          <p id="prompt"></p>
+          <section class="player" aria-label="Listen to this passage">
+            <div class="row">
+              <div
+                id="versions"
+                role="group"
+                aria-label="Select recording"
+              ></div>
+              <div id="beats" aria-label="Four beat count">
+                <span>1</span><span>2</span><span>3</span><span>4</span>
+              </div>
+            </div>
+            <div class="controls">
+              <button id="play" disabled>▶ Play</button>
+              <button
+                id="rewind"
+                aria-label="Restart passage"
+                title="Restart passage"
+              >
+                ↤
+              </button>
+              <input
+                type="range"
+                id="seek"
+                aria-label="Position in passage"
+                step=".01"
+              />
+              <output id="clock" for="seek" aria-live="off"></output>
+              <select id="rate" aria-label="Speed">
+                <option value="0.65">65%</option>
+                <option value="0.8">80%</option>
+                <option selected value="1">100%</option>
+              </select>
+              <button id="loop" aria-pressed="false">↻ Loop</button>
+            </div>
+            <div id="message" role="status"></div>
+            <details id="attach">
+              <summary>Local recordings</summary>
+              <p>
+                Choose matching audio on your device. The band cues use the 4:16
+                recording. Both piano edits skip five seconds of lead-in. Files
+                you choose stay in this tab.
+              </p>
+              <div id="inputs"></div>
+            </details>
+          </section>
+          <div id="activity"></div>
+          <p id="insight"></p>
+          <section class="check">
+            <small>Check your ear</small>
+            <h3 id="quiz"></h3>
+            <div id="choices"></div>
+            <p id="feedback" role="status"></p>
+          </section>
+          <div class="row">
+            <label for="notes">My listening notes</label><span id="save"></span>
+          </div>
+          <textarea
+            id="notes"
+            rows="3"
+            placeholder="What did you notice on the second listen?"
+          ></textarea>
+          <div class="row">
+            <span id="done" role="status"></span><button id="next"></button>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>
+      <small>Study notes &amp; sources</small>
+      <p>
+        The chord reading simplifies the chorus. The beat guide follows a
+        measured pulse and stops during Piano II’s slowdown. The instrument
+        labels and melody counts come from a Dettato transcription and may
+        contain errors.
+      </p>
+      <a
+        href="https://mora.jp/topics/interview/flow_mora_anime2/"
+        target="_blank"
+        rel="noreferrer"
+        >FLOW interview on mora ↗</a
+      >
+      &nbsp;
+      <a href="https://chordwiki.org/wiki/DAYS" target="_blank" rel="noreferrer"
+        >ChordWiki chart ↗</a
+      >
+    </footer>
+    <template id="harmony">
+      <div id="chords" role="group" aria-label="Chorus chords"></div>
+      <div class="diagram">
+        <div id="keys" aria-hidden="true"></div>
+        <div>
+          <strong id="tones"></strong>
+          <p id="detail"></p>
+          <a id="map" target="_blank" rel="noopener"
+            >Explore in Harmony Map ↗</a
+          >
+        </div>
+      </div>
+    </template>
+    <template id="key">
+      <div class="row">
+        <button id="major">D♭ major</button
+        ><button id="minor">B♭ natural minor</button>
+      </div>
+      <div id="scale"></div>
+      <p>
+        Roman numerals count up from home. In D♭ major, I is built on D♭, ii on
+        E♭ and V on A♭. Uppercase means major and lowercase means minor in this
+        example.
+      </p>
+      <p>
+        Read left to right from the selected home note. Dettato placed 4,501 of
+        4,532 pitched notes in this collection. That count alone leaves two
+        possible homes.
+      </p>
+    </template>
+    <template id="pulse">
+      <div class="row">
+        <button id="tap">Tap the beat</button
+        ><strong id="tempo">Tap four times to measure</strong>
+      </div>
+      <p>
+        Your tap speed is measured in real time. At 80% playback, aim for about
+        101 beats per minute. Pause tapping for two seconds to start over.
+      </p>
+    </template>
+    <template id="layers">
+      <div class="table">
+        <div>
+          <b>Strings &amp; voices</b
+          ><span
+            >Trace the high, sustained line. Where do you first hear a breath or
+            a consonant?</span
+          >
+        </div>
+        <div>
+          <b>Bass &amp; guitar</b
+          ><span
+            >Follow the low octave jumps, then the shorter guitar chords marking
+            the rhythm above them.</span
+          >
+        </div>
+        <div>
+          <b>Drums &amp; congas</b
+          ><span
+            >Keep a steady count with the kick. Listen between the counts for
+            the lighter hand percussion.</span
+          >
+        </div>
+      </div>
+    </template>
+    <template id="melody">
+      <small>Top piano note matches the highest vocal pitch</small>
+      <div class="bars">
+        <b>Piano I</b
+        ><meter min="0" max="21" value="12" aria-label="Piano I"></meter>12 / 21
+        <b>Piano II</b
+        ><meter min="0" max="21" value="19" aria-label="Piano II"></meter>19 /
+        21
+      </div>
+      <p>
+        This eight-second phrase has 21 groups of vocal notes starting together.
+        We grouped starts within 55 milliseconds, then compared the highest new
+        note in each part. Piano II keeps a vocal note in every group. At two
+        points it follows a lower voice. Listen for whether that choice helps
+        the phrase.
+      </p>
+    </template>
+    <template id="ending">
+      <div class="table">
+        <div>
+          <b>Band</b
+          ><span
+            >Fade · Can you still predict another repetition as the volume
+            drops?</span
+          >
+        </div>
+        <div>
+          <b>Piano I</b
+          ><span
+            >First reduction · Listen to the gap between the last attack and
+            silence.</span
+          >
+        </div>
+        <div>
+          <b>Piano II</b
+          ><span
+            >Rolled fifth · Follow the sound from the low B♭ to the upper
+            notes.</span
+          >
+        </div>
+      </div>
+      <p>
+        Switching to or from Piano II after the slowdown restarts this passage
+        because the performances separate there.
+      </p>
+    </template>
+  </body>
+</html>
