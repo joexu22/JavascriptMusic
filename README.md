@@ -15,6 +15,8 @@ npm run lab
 
 Open [the local lab](http://127.0.0.1:4173). Import a MIDI file or start a blank score. Choose a track and a grid size, then click to add or remove notes. Select the tracks to keep and export a new MIDI. Attach a matching audio render to follow playback. Files stay in your browser. The local server serves only the lab's assets.
 
+Open the **[Harmony map](http://127.0.0.1:4173/harmony/index.html)** from the lab to compare chord color and right-hand voicing over a fixed melody note. This silent experiment runs in a separate tab. The [research notes](docs/harmony-map.md) explain the controls and propose a few ways to test them.
+
 The [recovered experiment hub](music-toolkit/chrome-music-lab/clone/) contains the original CSS illustrations and links to 14 Chrome Music Lab experiments. The [exercise catalog](music-toolkit/chrome-music-lab/experiments.json) connects each topic to local tools. External experiments require internet access. This project is independent of Google.
 
 ## Use from any agent

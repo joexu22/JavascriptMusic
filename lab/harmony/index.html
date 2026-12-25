@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Piano Lab · The harmony map</title>
+    <link rel="stylesheet" href="./map.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <span
+          ><a href="/" target="_self">← JavascriptMusic</a> &nbsp; / &nbsp;
+          Music theory</span
+        ><span>Silent study</span>
+      </header>
+      <h1>The harmony map</h1>
+      <p>
+        Start with the melody on C5. Compare <b>Plain</b> with <b>Seventh</b>,
+        then switch the right hand from <b>Sweet</b> to <b>Full chords</b>.
+        Which notes changed, and which stayed put?
+      </p>
+      <div id="top">
+        <label>Key<select id="key"></select></label
+        ><label
+          >Mood<select id="mood">
+            <option>Major</option>
+            <option>Minor</option>
+          </select></label
+        >
+        <label>Chord color<select id="color"></select></label
+        ><label>Right hand<select id="hand"></select></label>
+      </div>
+      <div class="card" aria-live="polite">
+        <div>
+          <div class="tag">Chord vocabulary</div>
+          <div class="hero" id="chord"></div>
+          <p id="tones"></p>
+        </div>
+        <div>
+          <div class="tag">Right hand · low to high</div>
+          <div class="hero" id="voicing"></div>
+          <p id="lead"></p>
+        </div>
+      </div>
+      <section>
+        <div><h2>01 &nbsp; Choose a harmonic role</h2></div>
+        <div id="palette" class="keys"></div>
+        <p id="path"></p>
+        <p class="sub" id="suggest"></p>
+      </section>
+      <section>
+        <div>
+          <h2>02 &nbsp; Choose a melody note</h2>
+          <select aria-label="Melody row" id="scale">
+            <option>Whole scale</option>
+            <option>Always fits</option>
+          </select>
+        </div>
+        <div class="keys" id="notes"></div>
+        <p id="adapt"></p>
+        <p class="sub">
+          “Always fits” uses a pentatonic scale. It reduces the chance of a
+          clash, while still allowing notes outside the chord. Numbers after
+          melody notes indicate octaves. The letters on the buttons refer to the
+          original keyboard layout.
+        </p>
+      </section>
+      <section>
+        <div><h2>03 &nbsp; Change the chord color</h2></div>
+        <p>
+          Same chord button, five labels. Compare the pitch classes implied by
+          each symbol.
+        </p>
+        <div id="colors"></div>
+        <p id="colorDetail"></p>
+        <p class="caption">
+          A chord symbol is a summary. Held, broken and walking accompaniments
+          draw on different subsets. Open can include a ninth in a spread
+          pattern. Some chords skip a color or substitute a sixth.
+        </p>
+      </section>
+      <section>
+        <div><h2>04 &nbsp; Harmonize the melody</h2></div>
+        <p>
+          Each reading below keeps the same top note. Select a reading to see
+          the rule.
+        </p>
+        <div id="hands"></div>
+        <p id="handDetail"></p>
+        <p class="caption">
+          These are isolated examples. The live player can suppress extra notes
+          during fast or overlapping playing. The harmony search uses the
+          underlying third even with Open, and can use the seventh or sixth at
+          the two richest settings.
+        </p>
+      </section>
+      <section>
+        <div><h2>05 &nbsp; Separate feel from tempo</h2></div>
+        <p>
+          The tempo dial ranges from 44 to 144 in steps of four. Each left-hand
+          pattern has its own pulse, grouping and articulation. Two patterns at
+          the same setting can feel quite different.
+        </p>
+        <div class="line">
+          <select aria-label="Left hand style" id="style"></select
+          ><label
+            >Tempo
+            <select id="speed"></select
+          ></label>
+        </div>
+        <p id="feel"></p>
+      </section>
+      <footer>
+        Independent, silent study inspired by
+        <a href="https://piano.colooooors.com/">Play it yourself</a>.
+        Suggestions describe one design, not universal rules. Compare isolated
+        chords here without changing your score.
+        <a
+          href="https://github.com/joexu22/JavascriptMusic/blob/master/docs/harmony-map.md"
+          >Research notes ↗</a
+        >
+      </footer>
+    </main>
+    <script type="module" src="./map.js"></script>
+  </body>
+</html>

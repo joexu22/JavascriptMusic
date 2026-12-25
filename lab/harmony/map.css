@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f3ea;
+  color: #172f2b;
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+main {
+  max-width: 1030px;
+  margin: auto;
+  padding: 28px 24px 64px;
+}
+header,
+section > div:first-child,
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+header,
+.tag,
+label,
+h3 {
+  font:
+    600 12px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+header {
+  border-bottom: 1px solid #bfc8bc;
+  padding-bottom: 12px;
+}
+h1,
+h2,
+.hero,
+strong {
+  font:
+    normal 32px/1.06 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 64px);
+  margin: 22px 0 8px;
+}
+h2 {
+  font-size: 28px;
+  margin: 0;
+}
+p {
+  margin: 8px 0 14px;
+  max-width: 82ch;
+}
+section {
+  padding: 20px 0;
+  border-bottom: 1px solid #c7caba;
+}
+select,
+button {
+  font: inherit;
+  background: #fffcf4;
+  color: inherit;
+  border: 1px solid #b4beb2;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px;
+}
+select {
+  width: 100%;
+  margin-top: 5px;
+  font: 16px/1.4 system-ui;
+}
+button:hover {
+  border-color: #a2441a;
+}
+button[aria-pressed="true"] {
+  background: #19483e;
+  color: white;
+  border-color: #19483e;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #d56a32;
+  outline-offset: 2px;
+}
+#top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr 1.4fr;
+  gap: 14px;
+  margin: 20px 0;
+}
+.card {
+  background: #153e37;
+  color: #fffaf0;
+  border-radius: 14px;
+  padding: 21px 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.card .tag {
+  color: #ebbd88;
+}
+.hero {
+  font-size: clamp(25px, 3.5vw, 38px);
+  margin: 8px 0;
+}
+.card p {
+  margin: 0;
+  color: #dae6df;
+  font-size: 15px;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 5px;
+  margin: 12px 0;
+}
+.keys button {
+  padding: 9px 1px;
+  font:
+    20px Georgia,
+    serif;
+  position: relative;
+}
+.keys small,
+.keys span {
+  display: block;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+}
+.keys span {
+  margin-top: 6px;
+}
+.next:after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: #db6a29;
+}
+.sub {
+  color: #475d56;
+  font-size: 14px;
+}
+.line select,
+section > div:first-child select {
+  width: auto;
+  margin: 0;
+}
+#colors,
+#hands {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+#hands {
+  grid-template-columns: repeat(4, 1fr);
+}
+strong {
+  display: block;
+  margin: 6px 0;
+  font-size: 23px;
+}
+.caption {
+  font-size: 14px;
+  color: #50645d;
+  margin-top: 14px;
+}
+a {
+  color: #125548;
+}
+footer {
+  margin-top: 20px;
+  font-size: 14px;
+}
+#path {
+  font-size: 18px;
+}
+h3 {
+  margin: 16px 0 6px;
+}
+details {
+  margin: 15px 0;
+}
+summary {
+  cursor: pointer;
+}
+b {
+  font-weight: 650;
+}
+@media (max-width: 820px) {
+  .keys {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #top,
+  .card,
+  #colors,
+  #hands {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .card {
+    padding: 16px;
+  }
+  main {
+    padding: 18px 14px;
+  }
+  .card p {
+    font-size: 13px;
+  }
+  .keys button {
+    font-size: 17px;
+  }
+  .card div {
+    min-width: 0;
+  }
+  strong {
+    font-size: 20px;
+  }
+  .hero {
+    overflow-wrap: anywhere;
+  }
+  #colors button:last-child {
+    grid-column: span 2;
+  }
+}
+
+.keys button,
+#hands button,
+#colors button {
+  overflow-wrap: anywhere;
+}
+.keys small {
+  padding-right: 4px;
+}
+.keys button {
+  font-size: clamp(14px, 2vw, 19px);
+}
+@media (max-width: 480px) {
+  .keys button {
+    font-size: 14px;
+  }
+}

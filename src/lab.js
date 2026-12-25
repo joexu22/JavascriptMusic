@@ -2,6 +2,10 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 const files = new Map([
   ["/", "lab/index.html"],
+  ...["index.html", "map.css", "map.js", "theory.js"].map((file) => [
+    "/harmony/" + file,
+    "lab/harmony/" + file,
+  ]),
   ["/lab.css", "lab/lab.css"],
   ["/lab.js", "lab/lab.js"],
   ["/midi.js", "node_modules/@tonejs/midi/build/Midi.js"],
