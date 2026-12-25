@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import midi from "@tonejs/midi";
 import { z } from "zod";
-import { reducePiano } from "./piano.js";
+import { arrangePiano } from "./piano.js";
 const { Midi } = midi;
 export const workspace = resolve(
   process.env.MUSIC_WORKSPACE ||
@@ -106,9 +106,10 @@ export function load(file) {
     throw Error("Expected format 0 or 1 MIDI with musical ticks");
   return new Midi(bytes);
 }
-export function save(song, title) {
+export function save(song, title, arrangement) {
   const data = song.toArray(),
     summary = analyze(new Midi(data));
+  if (arrangement) summary.arrangement = arrangement;
   if (!summary.noteCount) throw Error("No notes to export");
   const folder = destination(title),
     path = join(folder, "score.mid");
@@ -120,7 +121,8 @@ export function save(song, title) {
   return { file: path, ...summary };
 }
 export function piano({ file, ...opts }) {
-  return save(reducePiano(load(file), opts), "piano.mid");
+  const { song, report } = arrangePiano(load(file), opts);
+  return save(song, "piano.mid", report);
 }
 export function stems({ file, tracks }) {
   const song = load(file);

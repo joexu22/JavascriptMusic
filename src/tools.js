@@ -77,9 +77,17 @@ export const tools = {
   },
   piano: {
     description:
-      "Reduce an existing MIDI to piano. Preserve source attacks, omit drums, thin voicings. Lead and bass are optional track indexes.",
+      "Reduce an existing MIDI to piano. Use lyrical to prioritize a continuous lead. An explicit endAt cuts the fade and rolls an existing chord.",
     input: {
       file,
+      style: z.enum(["classic", "lyrical"]).default("classic"),
+      endAt: z
+        .number()
+        .nonnegative()
+        .optional()
+        .describe(
+          "Optional source seconds. Stop at the chord nearest this point, slow the approach, roll and sustain it. Omits everything after this chord.",
+        ),
       lead: track.optional(),
       bass: track.optional(),
       simple: z.boolean().default(false),

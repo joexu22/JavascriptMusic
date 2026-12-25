@@ -53,6 +53,20 @@ The default media folder is `workspace/` beside this README. Set `MUSIC_WORKSPAC
 
 The CLI uses the same names without the `music_` prefix. [AGENTS.md](AGENTS.md) describes a complete session and how to work with composition assets.
 
+## Shape a piano performance
+
+The default `classic` style keeps the original attack times. For a layered vocal track, try `lyrical`. It follows a single contour across overlapping pitches, gives that line priority over fills, and softens supporting notes. Use `lead` and `bass` to override the detected roles with track indexes from `music_analyze`.
+
+```sh
+node src/cli.js piano '{"file":"take.mid","style":"lyrical"}'
+```
+
+Review `arrangement.leadPlayed` against `leadAttacks`. These count groups of eligible notes within 55 ms on the lead track. A high count does not establish pitch accuracy. A file with no identified lead has zero tracked lead attacks.
+
+For a recording that fades out, check `arrangement.endingCandidates` in the first result. Each entry describes an existing chord near the end of the **source** MIDI. The choices are ranked by available keys and span, not by how well the song resolves. Audition the phrase first. To finish on one of these chords, pass its numeric `endAt` in seconds and the **original** MIDI to the same tool. This deliberately drops the remaining material in the new export. Omitting `endAt` keeps the full performance.
+
+The ending eases back over the approach, rolls the selected chord from low to high and adds a pedal release. The roll takes only pitches present in that attack. No pitch is duplicated or transposed. A narrow or unsupported chord produces an error instead of a guessed ending. The reduction report includes the source attack, roll start, length and release. Check the resulting file with `music_hands` and listen to the last phrase before sharing.
+
 ## Optional engines
 
 **Transcription.** On macOS or Linux, install Git, curl, uv and FFmpeg. Run `./adapters/dettato/install.sh` once, or point `DETTATO_HOME` to your existing Dettato project containing `MCP/`, `Launcher/` and `Input/`. The installer checks out a specific [launcher](https://github.com/cocktailpeanut/dettato.pinokio) revision, pins [Dettato](https://github.com/kobimusic/dettato) and checks the four model downloads against a [manifest](adapters/dettato/Setup/models.json). The models run offline. Installation needs network access. Some Python dependencies are resolved at install time. The worker uses local FFmpeg and POSIX file locks. Test it with `adapters/dettato/MCP/.venv/bin/python adapters/dettato/MCP/test_mcp.py`.

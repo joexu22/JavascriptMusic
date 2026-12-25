@@ -1,9 +1,14 @@
+import { phrase, rollEnding, pickChord, endings } from "./phrasing.js";
 import midi from "@tonejs/midi";
 const { Midi } = midi;
 
-// Thin a transcription into a bass part and a lead with close chord tones.
-// Every attack and pitch must occur in the input. No chord generation or pitch shifting.
-export function reducePiano(source, { lead, bass, simple = false } = {}) {
+export function reducePiano(source, options) {
+  return arrangePiano(source, options).song;
+}
+export function arrangePiano(
+  source,
+  { lead, bass, simple = false, style = "classic", endAt } = {},
+) {
   const parts = source.tracks
     .map((track, id) => ({ track, id }))
     .filter(({ track }) => !track.instrument.percussion && track.notes.length);
@@ -42,6 +47,27 @@ export function reducePiano(source, { lead, bass, simple = false } = {}) {
         n.velocity >= 0.16,
     )
     .sort((a, b) => a.at - b.at || b.velocity - a.velocity);
+  if (voice !== undefined && voice === low)
+    throw Error("Choose distinct lead and bass tracks");
+  const cut = endAt === undefined ? null : pickChord(notes, endAt, low);
+  const result =
+    style === "lyrical"
+      ? phrase(notes, { voice, low, simple, before: cut?.start })
+      : { kept: classic(notes, voice, low, simple), report: {} };
+  const final = cut ? rollEnding(source, result.kept, cut) : undefined;
+  const song = encode(source, final?.kept ?? result.kept, final?.pedal);
+  return {
+    song,
+    report: {
+      style,
+      ...result.report,
+      ...(final
+        ? { ending: final.report }
+        : { endingCandidates: endings(notes, low) }),
+    },
+  };
+}
+function classic(notes, voice, low, simple) {
   const kept = [[], []];
   const lastPitch = new Map();
   const lastAttack = [-1, -1];
@@ -92,6 +118,9 @@ export function reducePiano(source, { lead, bass, simple = false } = {}) {
       if (inner) take(inner, 1, 0.61);
     }
   }
+  return kept;
+}
+function encode(source, kept, pedal) {
   if (!kept.flat().length) throw Error("No playable notes after filtering");
   const out = new Midi();
   out.header.fromJSON(source.header.toJSON());
@@ -103,6 +132,10 @@ export function reducePiano(source, { lead, bass, simple = false } = {}) {
     track.channel = hand;
     track.name = hand ? "Melody and harmony" : "Bass";
     track.instrument.number = 0;
+    if (pedal) {
+      track.addCC({ number: 64, ticks: pedal[0], value: 1 });
+      track.addCC({ number: 64, ticks: pedal[1], value: 0 });
+    }
     for (const n of events)
       track.addNote({
         midi: n.pitch,

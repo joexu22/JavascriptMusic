@@ -85,3 +85,64 @@ test("stdio MCP client discovers tools, reports schema errors and returns struct
     await c.close();
   }
 });
+
+test("lyrical mode reserves a lead attack when a later bass note uses the same key", async () => {
+  const original = await run("import_score", {
+    ...event,
+    tracks: [
+      { ...event.tracks[0], name: "Voice" },
+      { ...event.tracks[0], name: "Bass", notes: [{ ...note, beat: 2 }] },
+    ],
+  });
+  const out = await run("piano", { file: original.file, style: "lyrical" });
+  assert.equal(out.arrangement.leadPlayed, 1);
+  assert.equal(out.noteCount, 2);
+  assert.equal(out.firstAttack, 0);
+  assert.equal(out.arrangement.ending, undefined);
+  await assert.rejects(
+    run("piano", { file: original.file, endAt: 0 }),
+    /wider chord/,
+  );
+  await assert.rejects(
+    run("piano", { file: original.file, endAt: 100 }),
+    /No chord/,
+  );
+});
+
+test("a roll uses the supplied chord once and clears the pedal on both channels", async () => {
+  // One isolated open voicing, doubled in the source.
+  const keys = [48, 55, 60, 60, 64];
+  const original = await run("import_score", {
+    ...event,
+    tracks: [
+      {
+        ...event.tracks[0],
+        notes: keys.map((pitch) => ({ ...note, pitch, beat: 4 })),
+      },
+    ],
+  });
+  const baseline = await run("piano", { file: original.file });
+  const [option] = baseline.arrangement.endingCandidates;
+  assert.equal(option.keys, 4);
+  const out = await run("piano", {
+    file: original.file,
+    style: "lyrical",
+    endAt: option.endAt,
+  });
+  const song = load(out.file);
+  const ordered = song.tracks
+    .flatMap((t) => t.notes)
+    .sort((a, b) => a.ticks - b.ticks);
+  assert.deepEqual(
+    ordered.map((n) => n.midi),
+    [...new Set(keys)],
+  );
+  assert.equal(new Set(ordered.map((n) => n.ticks)).size, 4);
+  for (const t of song.tracks) {
+    const [down, up] = t.controlChanges[64];
+    assert.equal(down.value, 1);
+    assert.equal(up.value, 0);
+    assert.ok(up.time - ordered.at(-1).time > 3);
+  }
+  assert.equal(load(original.file).tracks[0].notes.length, 5);
+});
