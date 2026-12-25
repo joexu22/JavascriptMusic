@@ -15,21 +15,21 @@ export const versions = [
 export const lessons = [
   {
     id: "harmony",
-    title: "Chord movement",
+    title: "Chord progression",
     passage: "First chorus",
     start: chorus,
     end: chorus + 7 * bar,
-    question: "How can one note change its meaning?",
+    question: "How does the chorus find its way home?",
     prompt:
-      "Hum F through the first two chords. Keep your pitch steady as the bass steps down. Choose a chord below to see which keys belong to it.",
+      "Follow the bass down two steps. Then listen for the moment the chords start changing twice as fast. Choose a passage to loop or a chord to inspect.",
     insight:
-      "F sits a half step below G♭. Over a G♭ major triad it adds the tension of a major seventh. As the bass falls to F, your held note becomes the root of F minor. A shared note like this is called a common tone.",
-    quiz: "Which two chords share F in this example?",
-    choices: ["E♭m and A♭", "G♭maj7 and Fm7", "A♭ and D♭"],
+      "Try holding F over the first two chords. Above G♭ it adds the tension of a major seventh. When the bass drops to F, your note becomes the root. This is a common tone. One voice can stay still while the harmony moves underneath it.",
+    quiz: "In Approach B, which chord briefly sounds like a destination before the music heads home to D♭?",
+    choices: ["Fm7", "E♭m", "G♭maj7"],
     answer: 1,
-    hint: "Check the highlighted F key as you move between neighboring chords.",
+    hint: "Listen to the chord just after B♭7. What happens to its D natural?",
     reason:
-      "The bass moves while F stays in place. Try Plain and Seventh in the Harmony Map to see when the F appears in G♭maj7.",
+      "E♭ minor plays two roles. It resolves the pull of B♭7, then prepares A♭ in the longer ii–V–I cadence. A chord can finish one motion and begin the next.",
   },
   {
     id: "key",
@@ -139,33 +139,135 @@ export const lessons = [
   },
 ];
 
-// Use the same spelling and chord colors as the silent Harmony Map.
-export const chords = [
-  [0, 3, 3, "F adds a major seventh above G♭."],
-  [2, 2, 3, "The bass moves down a half step. F is now the root."],
-  [
-    4,
-    1,
-    1,
-    "The descent reaches the second scale degree. Listen for the start of the cadence.",
-  ],
-  [5, 4, 1, "C pulls up toward D♭. Try predicting the next bass note."],
-  [
-    6,
-    0,
-    1,
-    "The tonic is home. Compare this resting point with the opening major chord.",
-  ],
-].map(([measure, slot, color, detail]) => {
-  const { roles, chord } = inspectHarmony(1, 0, slot, false);
+// A simplified harmonic reading. The details describe possible voice leading,
+// not a transcription of any one instrumental line.
+function harmonyAt(measure, slot, color, detail, key = 1, mode = 0, note = 9) {
+  const { roles, chord } = inspectHarmony(key, mode, slot, false);
   return {
     ...chord(slot, color),
     role: roles[slot],
     detail,
     at: chorus + measure * bar,
-    link: `/harmony/index.html#1-0-${slot}-${color}-9`,
+    link: `/harmony/index.html#${key}-${mode}-${slot}-${color}-${note}`,
   };
-});
+}
+
+export const chords = [
+  harmonyAt(
+    0,
+    3,
+    3,
+    "Start on IV, away from home. Hold F and listen for the bass moving down a half step.",
+  ),
+  harmonyAt(
+    2,
+    2,
+    3,
+    "IV → iii. The bass drops from G♭ to F. F changes from the seventh of the old chord to the root of the new one.",
+  ),
+  harmonyAt(
+    4,
+    1,
+    1,
+    "iii → ii. The bass steps down a whole tone to E♭. Now the chords start to change once per bar.",
+  ),
+  harmonyAt(
+    5,
+    4,
+    1,
+    "ii → V. E♭ can stay in place while B♭ rises to C. Listen for the pull of that C toward D♭.",
+  ),
+  harmonyAt(
+    6,
+    0,
+    1,
+    "V → I. A♭ can stay in place while C rises a half step to D♭. That small move helps the arrival feel settled.",
+  ),
+];
+
+// The second approach treats E♭ minor briefly as a local destination.
+// View its dominant in the map with D, the local leading tone, on top.
+const applied = harmonyAt(
+  11,
+  4,
+  3,
+  "V of ii. The D natural in B♭7 sits just below E♭. Imagine singing that half step into the next chord.",
+  3,
+  1,
+  6,
+);
+export const passages = [
+  {
+    name: "Full phrase",
+    chords,
+    end: lessons[0].end,
+    focus: "Two long chords, then three short ones",
+    guide:
+      "The numerals show which step of D♭ major each chord starts on. Read IV, iii, ii, V, I as 4, 3, 2, 5, 1. The roots walk down from G♭ to F to E♭. Then two moves by fourths bring us through A♭ to D♭. The beat stays steady while the chords change faster. That pace is called harmonic rhythm.",
+  },
+  {
+    name: "ii–V–I",
+    pauseAt: chords[4].at - beat / 2,
+    chords: chords.slice(2),
+    end: lessons[0].end,
+    focus: "Preparation → tension → release",
+    guide:
+      "E♭ minor prepares the dominant, A♭. Try the pause exercise and hum where you think the bass will land. Press Play again to hear D♭ answer. These three chords form a cadence, a musical punctuation mark.",
+  },
+  {
+    name: "Approach A",
+    chords: [
+      {
+        ...chords[1],
+        detail:
+          "Listen to F minor hold for two bars before the root steps down to E♭.",
+      },
+      {
+        ...chords[2],
+        detail:
+          "F → E♭. This arrival continues the descending line. Compare it with Approach B.",
+      },
+    ],
+    end: chords[3].at,
+    focus: "First pass · a step down",
+    guide:
+      "Count two bars over F minor. The next root, E♭, is one whole step lower. Loop this passage, then select Approach B. Listen especially to the middle bar.",
+  },
+  {
+    name: "Approach B",
+    chords: [
+      {
+        ...chords[1],
+        at: chorus + 10 * bar,
+        detail:
+          "Listen for the bass to turn toward B♭ this time. The chord diagram simplifies the passing notes.",
+      },
+      { ...applied, role: "V/ii" },
+      {
+        ...chords[2],
+        at: chorus + 12 * bar,
+        detail:
+          "V/ii → ii. E♭ minor gets a moment of arrival of its own. It still leads toward A♭ and D♭.",
+      },
+    ],
+    end: chorus + 13 * bar,
+    focus: "Second pass · a temporary destination",
+    guide:
+      "The B♭ bass changes what you expect next. One reading is B♭7, the dominant of E♭ minor. Its D natural lies outside D♭ major and pulls up to E♭. This is a secondary dominant, written V/ii. The map shows it in E♭ minor.",
+  },
+].map((p) => ({ ...p, start: p.chords[0].at }));
+
+export function progressionAt(passage, time) {
+  const index = Math.max(
+    0,
+    passage.chords.findLastIndex((c) => time + 0.001 >= c.at),
+  );
+  const measure = Math.min(
+    Math.round((passage.end - passage.start) / bar),
+    Math.max(1, 1 + Math.floor((time - passage.start + 0.001) / bar)),
+  );
+  return { index, measure };
+}
 
 export function windowFor(lesson, version, duration = Infinity) {
   return {

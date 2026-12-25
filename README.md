@@ -15,7 +15,7 @@ npm run lab
 
 Open [the local lab](http://127.0.0.1:4173). Import a MIDI file or start a blank score. Choose a track and a grid size, then click to add or remove notes. Select the tracks to keep and export a new MIDI. Attach a matching audio render to follow playback. Files selected in the browser stay in that tab.
 
-Open **[Study · DAYS](http://127.0.0.1:4173/study/index.html)** for six listening exercises on FLOW’s song. Follow the chorus on a keyboard, compare two possible keys, tap the pulse, trace the instruments and compare two piano reductions. Answers unlock feedback. The browser saves progress and notes separately for each topic on this device and port. The lesson works silently without audio.
+Open **[Study · DAYS](http://127.0.0.1:4173/study/index.html)** for six listening exercises on FLOW’s song. In **Chord progression**, the width of each chord shows how long it lasts. Loop **ii–V–I** with the optional pause to sing the resolution. Compare **Approach A** and **Approach B** to hear how the next pass points to E♭ minor. In the other topics, compare two possible keys, tap the pulse, trace the instruments and compare two piano reductions. Answers unlock feedback. The browser saves progress and notes separately for each topic on this device and port. The lesson works silently without audio.
 
 For listening, expand **Local recordings** and choose your own files. Cues assume a 4:16 band recording and two matching piano edits with five seconds trimmed from the start. Piano I is the first reduction. Piano II is the lyrical edit with a rolled ending. The clock shows the selected file’s time. The lesson restarts the ending when switching to or from Piano II during its slowdown.
 

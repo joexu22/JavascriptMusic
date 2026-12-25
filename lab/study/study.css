@@ -265,10 +265,8 @@ details {
 #activity {
   margin: 22px 0;
 }
-#chords,
 #scale {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
 }
 #chords button {
@@ -441,12 +439,7 @@ footer {
     grid-template-columns: 1fr;
     gap: 14px;
   }
-  #chords {
-    gap: 3px;
-  }
-  #chords strong {
-    font-size: 17px;
-  }
+
   .player,
   .check {
     padding: 12px;
@@ -478,5 +471,69 @@ footer {
   .table div {
     grid-template-columns: 1fr;
     gap: 5px;
+  }
+}
+
+#prediction:not([hidden]) {
+  display: block;
+  margin-top: 12px;
+  font-weight: 550;
+}
+#predict {
+  accent-color: var(--ink);
+}
+#passages {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#passages button {
+  flex: 1 0 auto;
+}
+.progression-caption {
+  margin: 18px 0 8px;
+  gap: 4px;
+}
+#measure {
+  font:
+    13px ui-monospace,
+    monospace;
+  color: var(--sage);
+}
+#chords,
+#measures {
+  display: grid;
+  grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
+  gap: 5px;
+}
+#measures {
+  margin-top: 5px;
+}
+#measures span {
+  font:
+    13px/24px ui-monospace,
+    monospace;
+  background: #e3e8da;
+  border-radius: 3px;
+  text-align: center;
+}
+#measures .current {
+  background: var(--lime);
+  font-weight: 700;
+}
+#guide {
+  margin: 14px 0 18px;
+}
+@media (max-width: 550px) {
+  #passages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  #chords,
+  #measures {
+    gap: 3px;
+  }
+  #chords strong {
+    font-size: clamp(15px, 4.4vw, 20px);
   }
 }

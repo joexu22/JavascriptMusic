@@ -8,7 +8,9 @@ export function createPlayer(onPosition) {
     current = versions[0],
     position = 0,
     frame,
-    loop = false;
+    loop = false,
+    predict = false,
+    predicted = false;
   const audios = new Map(),
     controls = new Map();
   const bounds = (v = current) => {
@@ -50,8 +52,12 @@ export function createPlayer(onPosition) {
   function seek(at) {
     const { start, end } = bounds();
     position = Math.min(end, Math.max(start, at));
+    predicted = position + current.offset >= lesson.pauseAt;
     const audio = track();
-    if (audio) audio.currentTime = position;
+    if (audio) {
+      audio.currentTime = position;
+      el("message").textContent = "";
+    }
     paint();
   }
 
@@ -61,6 +67,18 @@ export function createPlayer(onPosition) {
     if (!audio) return;
     const { start, end } = bounds();
     position = audio.currentTime;
+    if (
+      predict &&
+      !predicted &&
+      position + current.offset >= lesson.pauseAt &&
+      position < end
+    ) {
+      predicted = true;
+      audio.pause();
+      el("message").textContent = "Hum the landing, then press Play to check.";
+      paint();
+      return;
+    }
     if (position >= end || audio.ended) {
       audio.pause();
       seek(start);
@@ -74,6 +92,7 @@ export function createPlayer(onPosition) {
     const audio = track();
     if (!audio) return;
     if (position >= bounds().end) seek(bounds().start);
+    el("message").textContent = "";
     audio.playbackRate = Number(el("rate").value);
     audio
       .play()
@@ -97,13 +116,16 @@ export function createPlayer(onPosition) {
     if (playing) play();
   }
 
-  function open(next) {
+  function open(next, continuePlayback = false) {
+    const resume = continuePlayback && track()?.paused === false;
     if (lesson) track()?.pause();
     cancelAnimationFrame(frame);
+    if (!continuePlayback) predict = false;
     lesson = next;
     if (!available(current)) current = versions.find(available) ?? versions[0];
     position = bounds().start;
     sync();
+    if (resume) play();
   }
 
   const pending = new Map();
@@ -193,5 +215,11 @@ export function createPlayer(onPosition) {
   };
   el("loop").onclick = () =>
     el("loop").setAttribute("aria-pressed", (loop = !loop));
-  return { open, jump: (time) => seek(time - current.offset) };
+  return {
+    open,
+    jump: (time) => seek(time - current.offset),
+    setPrediction: (enabled) => {
+      predict = enabled;
+    },
+  };
 }

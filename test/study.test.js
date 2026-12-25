@@ -5,6 +5,8 @@ import { once } from "node:events";
 import {
   lessons,
   chords,
+  passages,
+  progressionAt,
   versions,
   bar,
   beat,
@@ -44,6 +46,46 @@ test("chorus links match the silent map with F held at the top", () => {
   }
   for (let i = -4; i < 8; i++)
     assert.equal(beatAt(downbeat + i * bar + 2 * beat), 2);
+});
+test("the progression moves from two-bar holds to a one-bar cadence", () => {
+  const [full, cadence] = passages;
+  assert.deepEqual(
+    Array.from(
+      { length: 7 },
+      (_, i) => progressionAt(full, full.start + i * bar).index,
+    ),
+    [0, 0, 1, 1, 2, 3, 4],
+  );
+  assert.equal(progressionAt(full, full.end).measure, 7);
+  assert.equal(cadence.start, chords[2].at);
+  assert.equal(cadence.end, full.end);
+  assert.equal(progressionAt(cadence, cadence.pauseAt).index, 1);
+  assert.ok(cadence.pauseAt < chords[4].at);
+  for (const p of passages) {
+    for (const v of versions) {
+      const range = windowFor(p, v);
+      assert.equal(range.start + v.offset, p.start);
+      assert.equal(range.end + v.offset, p.end);
+    }
+  }
+});
+test("both approaches land on ii, with a local dominant on the second pass", () => {
+  const [, , a, b] = passages;
+  for (const p of [a, b]) {
+    assert.ok(Math.abs(p.end - p.start - 3 * bar) < 1e-6);
+    assert.equal(p.chords.at(-1).label, "E♭m");
+    assert.equal(progressionAt(p, p.chords.at(-1).at).measure, 3);
+  }
+  assert.equal(progressionAt(a, a.start + bar).index, 0);
+  const dominant = b.chords[progressionAt(b, b.start + bar).index];
+  assert.equal(dominant.role, "V/ii");
+  const [key, mode, slot, color, note] = dominant.link
+    .split("#")[1]
+    .split("-")
+    .map(Number);
+  const map = inspectHarmony(key, mode, slot, false);
+  assert.equal(map.chord(slot, color).label, "B♭7");
+  assert.equal(map.pitch(map.notes[note].number), "D5");
 });
 test("edits track a common clock until the lyrical slowdown", () => {
   const [band, first, lyrical] = versions,

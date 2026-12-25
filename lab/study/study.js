@@ -1,4 +1,4 @@
-import { lessons, chords } from "./days.js";
+import { lessons, passages, progressionAt, bar } from "./days.js";
 import { createPlayer } from "./player.js";
 
 const el = (id) => document.getElementById(id);
@@ -11,16 +11,24 @@ const topics = lessons.map(({ id, title }) => {
   el("topics").append(a);
   return a;
 });
-let lesson, selected;
+let lesson, selected, passage, measure;
 const player = createPlayer((time) => {
   if (lesson.id !== "harmony") return;
-  const index = Math.max(
-    0,
-    chords.findLastIndex((c) => time + 0.001 >= c.at),
-  );
+  const state = progressionAt(passage, time);
+  if (measure !== state.measure) {
+    measure = state.measure;
+    set(
+      "measure",
+      "Bar " + measure + " of " + el("measures").childElementCount,
+    );
+    [...el("measures").children].forEach((cell, i) =>
+      cell.classList.toggle("current", i === measure - 1),
+    );
+  }
+  const { index } = state;
   if (index === selected) return;
   selected = index;
-  const chord = chords[index];
+  const chord = passage.chords[index];
   [...el("chords").children].forEach((b, i) =>
     b.setAttribute("aria-pressed", i === index),
   );
@@ -34,15 +42,50 @@ const player = createPlayer((time) => {
   set("detail", chord.detail);
   el("map").href = chord.link;
 });
-function harmony() {
-  chords.forEach((c) => {
+function displayPassage(next) {
+  passage = next;
+  selected = measure = -1;
+  [...el("passages").children].forEach((button, i) =>
+    button.setAttribute("aria-pressed", passages[i] === passage),
+  );
+  el("prediction").hidden = passage.pauseAt === undefined;
+  el("predict").onchange = () => player.setPrediction(el("predict").checked);
+  set("focus", passage.focus);
+  set("guide", passage.guide);
+  el("chords").replaceChildren();
+  el("measures").replaceChildren();
+  const count = Math.round((passage.end - passage.start) / bar);
+  el("activity").style.setProperty("--bars", count);
+  for (let i = 0; i < count; i++) {
+    const cell = document.createElement("span");
+    cell.textContent = i + 1;
+    el("measures").append(cell);
+  }
+  passage.chords.forEach((c, i) => {
+    const bars = Math.round(
+      ((passage.chords[i + 1]?.at ?? passage.end) - c.at) / bar,
+    );
     const button = document.createElement("button");
     const name = document.createElement("strong");
     name.textContent = c.label;
+    button.style.gridColumn = "span " + bars;
+    button.title = bars === 1 ? "1 bar" : bars + " bars";
     button.append(name, c.role);
     button.onclick = () => player.jump(c.at);
     el("chords").append(button);
   });
+}
+function harmony() {
+  passages.forEach((p) => {
+    const button = document.createElement("button");
+    button.textContent = p.name;
+    button.onclick = () => {
+      displayPassage(p);
+      player.open(p, true);
+    };
+    el("passages").append(button);
+  });
+  displayPassage(passages[0]);
   let whites = 0;
   for (const note of "C D♭ D E♭ E F G♭ G A♭ A B♭ B".split(" ")) {
     const key = document.createElement("span");
@@ -138,7 +181,7 @@ function show(focus = false) {
   selected = -1;
   el("activity").replaceChildren(el(lesson.id).content.cloneNode(true));
   ({ harmony, key, pulse })[lesson.id]?.();
-  player.open(lesson);
+  player.open(lesson.id === "harmony" ? passage : lesson);
   set("feedback", "");
   el("choices").replaceChildren();
   lesson.choices.forEach((text, i) => {

@@ -142,7 +142,21 @@
       >
     </footer>
     <template id="harmony">
+      <div
+        id="passages"
+        role="group"
+        aria-label="Choose a listening passage"
+      ></div>
+      <label id="prediction" hidden
+        ><input type="checkbox" id="predict" /> Pause just before I so I can
+        sing the landing</label
+      >
+      <div class="row progression-caption">
+        <small id="focus"></small><span id="measure"></span>
+      </div>
       <div id="chords" role="group" aria-label="Chorus chords"></div>
+      <div id="measures" aria-hidden="true"></div>
+      <p id="guide"></p>
       <div class="diagram">
         <div id="keys" aria-hidden="true"></div>
         <div>
