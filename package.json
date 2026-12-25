@@ -1,0 +1,38 @@
+{
+  "name": "javascriptmusic",
+  "version": "1.0.0",
+  "description": "Local tools for exploring audio, studying MIDI and preparing piano performances.",
+  "main": "src/music.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "mcp": "node src/mcp.js",
+    "lab": "node src/lab.js",
+    "integration": "node test/integration.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joexu22/JavascriptMusic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/joexu22/JavascriptMusic/issues"
+  },
+  "homepage": "https://github.com/joexu22/JavascriptMusic#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@tonejs/midi": "^2.0.28",
+    "zod": "^4.6.7"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  },
+  "bin": {
+    "jsmusic": "src/cli.js"
+  }
+}

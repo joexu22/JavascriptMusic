@@ -102,3 +102,24 @@ dist
 
 # TernJS port file
 .tern-port
+
+# Keep user recordings, generated exports, virtual environments and model caches private.
+*.mid
+*.midi
+*.sf2
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.mp4
+*.webm
+*.sqlite
+*.db
+.DS_Store
+.venv/
+__pycache__/
+workspace/
+adapters/dettato/Launcher/
+adapters/dettato/Input/
+adapters/dettato/Exports/
+adapters/openpiano/

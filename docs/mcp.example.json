@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "javascriptmusic": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/JavascriptMusic/src/mcp.js"],
+      "env": {
+        "MUSIC_WORKSPACE": "/absolute/path/to/media",
+        "DETTATO_HOME": "/absolute/path/to/JavascriptMusic/adapters/dettato",
+        "OPENPIANO_HOME": "/absolute/path/to/openpiano",
+        "SOUNDFONT": "/absolute/path/to/your-bank.sf2"
+      }
+    }
+  }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavascriptMusic • Piano roll</title>
+    <link rel="stylesheet" href="/lab.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <span class="mark" aria-hidden="true">▂▆▃▇</span> JavascriptMusic
+      </div>
+      <a href="/hub/index.html">Experiment library ↗</a>
+    </header>
+    <main>
+      <section class="title">
+        <div>
+          <small>Music lab / 01</small>
+          <h1>Piano roll</h1>
+        </div>
+        <div class="row">
+          <button id="new">New score</button
+          ><label class="action"
+            >Open MIDI<input id="open" type="file" accept=".mid,.midi"
+          /></label>
+        </div>
+      </section>
+      <section class="studio">
+        <div class="row bar">
+          <strong id="title">Untitled</strong><span id="stats"></span
+          ><button id="save">Export selected MIDI ↓</button>
+        </div>
+        <div class="row bar controls">
+          <label
+            >Part
+            <select id="part"></select></label
+          ><button id="add">+ Track</button>
+          <label
+            >Grid
+            <select id="step">
+              <option value="1">Quarter</option>
+              <option value=".5" selected>Eighth</option>
+              <option value=".25">Sixteenth</option>
+            </select></label
+          >
+          <label
+            >Velocity
+            <input type="number" min="1" max="127" value="84" id="velocity"
+          /></label>
+          <button id="back">←</button><span id="page"></span
+          ><button id="next">→</button>
+          <button id="undo">Undo</button>
+        </div>
+        <div class="scroll">
+          <canvas
+            id="roll"
+            width="1120"
+            height="980"
+            aria-label="Editable piano roll"
+          ></canvas>
+        </div>
+        <div id="tracks" class="row bar"></div>
+        <div class="bar help" id="message" role="status">
+          Click a cell to write a note. Click an existing note on the active
+          track to remove it. Uncheck a track to leave it out of the export.
+        </div>
+      </section>
+      <section class="row listen">
+        <label class="file"
+          >Attach audio<input id="audio" type="file" accept="audio/*" /></label
+        ><audio controls id="player"></audio
+        ><span
+          >Compare a matching render or reference recording. Files stay in this
+          tab.</span
+        >
+      </section>
+      <section class="learning">
+        <small>Music lab / 02</small>
+        <h2>Listening exercises</h2>
+        <div id="cards"></div>
+      </section>
+    </main>
+    <script src="/midi.js"></script>
+    <script type="module" src="/lab.js"></script>
+  </body>
+</html>

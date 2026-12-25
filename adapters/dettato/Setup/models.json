@@ -1,0 +1,86 @@
+[
+  {
+    "repo": "kobimusic/dettato",
+    "revision": "a0d1e354d282c4ed458b83b287065587979b053e",
+    "files": {
+      "config.json": {
+        "rfilename": "config.json",
+        "blobId": "b59cca93b082dcc98aa1a708a13ad88573b322d8",
+        "size": 915
+      },
+      "model.safetensors": {
+        "rfilename": "model.safetensors",
+        "blobId": "a8c66035969ea510cab15791c4e89d94b640f01d",
+        "size": 61227952,
+        "lfs": {
+          "sha256": "696d22c5341c6e3df1bdb5670cb7945b65aa36f06811dfa5dfe73dc06cd53be5",
+          "size": 61227952,
+          "pointerSize": 133
+        }
+      }
+    }
+  },
+  {
+    "repo": "kobimusic/dettato-evidence",
+    "revision": "5633f28ee330a48bc31bdd3f9f98bb1a71206141",
+    "files": {
+      "config.json": {
+        "rfilename": "config.json",
+        "blobId": "95e3b1bc92d5e78fb94b359aace03fe37868a6b2",
+        "size": 251
+      },
+      "model.safetensors": {
+        "rfilename": "model.safetensors",
+        "blobId": "e8cc5c2214f9a916ebf26faf4e2ab7a2520d1095",
+        "size": 19731388,
+        "lfs": {
+          "sha256": "25f06767a6ad72a9d409701b11ae500bd54622b3d7ddde8dd51152a148a3833a",
+          "size": 19731388,
+          "pointerSize": 133
+        }
+      }
+    }
+  },
+  {
+    "repo": "kobimusic/dettato-grouper",
+    "revision": "5a94cea2329f53228d7bcf1fd6a9f8d9778cc75b",
+    "files": {
+      "config.json": {
+        "rfilename": "config.json",
+        "blobId": "a0d4c873b8a54315640170ae34e8521613baef73",
+        "size": 2229
+      },
+      "model.safetensors": {
+        "rfilename": "model.safetensors",
+        "blobId": "7f020d43bf7739f11265513fa47bccc0e3bb3d57",
+        "size": 11603972,
+        "lfs": {
+          "sha256": "4d46f18dc59201d4392b5ee31a3e0640ea89268cf1fa7b8b087dcd910193e07c",
+          "size": 11603972,
+          "pointerSize": 133
+        }
+      }
+    }
+  },
+  {
+    "repo": "kobimusic/dettato-drums",
+    "revision": "97801f2328e32e4c87b12586aa81121f62cacacb",
+    "files": {
+      "config.json": {
+        "rfilename": "config.json",
+        "blobId": "fb1b294638a8443776f41f1bdb5e74e8771cc7b1",
+        "size": 1539
+      },
+      "model.safetensors": {
+        "rfilename": "model.safetensors",
+        "blobId": "35b74ab33f9114fb86ee920b080bd1b1d2e37ae3",
+        "size": 20195244,
+        "lfs": {
+          "sha256": "fbdf6243f721dc2e445270671a9361104028d331b6b9d4641ce24102cdef9613",
+          "size": 20195244,
+          "pointerSize": 133
+        }
+      }
+    }
+  }
+]

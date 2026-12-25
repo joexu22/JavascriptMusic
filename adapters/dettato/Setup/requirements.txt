@@ -1,0 +1,4 @@
+Flask>=3,<4
+dettato @ git+https://github.com/kobimusic/dettato.git@097b0bd3061ff367e36d4f9a1b9970aa0a62ae1a
+# Intel macOS PyTorch wheels use the NumPy 1.x ABI.
+numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"

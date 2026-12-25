@@ -1,87 +1,80 @@
 # JavascriptMusic
 
-A personal music project combining AI generation, browser playback, and a taste engine that learns what you actually like.
+Explore a recording, work with its MIDI, and prepare a piano performance. The same tools run from the terminal or through a local Model Context Protocol server. The [browser lab](lab/) is a piano roll for people who want to see and edit the notes themselves.
 
-## Vision
+## Start locally
 
-Generate music with Suno → rate it in a personal radio player → train a model on those ratings → use the model to auto-curate at scale → publish the best to Spotify/YouTube.
+Use Node.js 22.12 or newer. No API key is needed.
 
-The taste is personal: jazz-influenced, complexity welcome, unexpected shifts are features not bugs. Generic lofi bot channels can't replicate that — this system learns *your* ear.
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────┐
-│  GENERATION (overnight, M2 Mac)                     │
-│  Suno API → batch generate N tracks                 │
-└─────────────────────┬───────────────────────────────┘
-                      ↓
-┌─────────────────────────────────────────────────────┐
-│  FEATURE EXTRACTION (taste-engine/extract.py)       │
-│  librosa: BPM, key, energy, MFCC, spectral features │
-│  → stored in SQLite with track metadata             │
-└─────────────────────┬───────────────────────────────┘
-                      ↓
-┌─────────────────────────────────────────────────────┐
-│  RADIO PLAYER  (radio-player/index.html)            │
-│  Tone.js playback → you rate tracks 1-5             │
-│  Borderline tracks (model uncertain) surface first  │
-└─────────────────────┬───────────────────────────────┘
-                      ↓
-┌─────────────────────────────────────────────────────┐
-│  TASTE MODEL  (taste-engine/model.py)               │
-│  Trains on your ratings → scores new tracks         │
-│  Active learning: auto-pass clear wins/fails,       │
-│  queue uncertain tracks for human rating            │
-└─────────────────────┬───────────────────────────────┘
-                      ↓
-┌─────────────────────────────────────────────────────┐
-│  PUBLISH  (publish/)                                │
-│  High-score tracks → YouTube API + DistroKid        │
-│  FFmpeg stitches compilations for long-form uploads │
-└─────────────────────────────────────────────────────┘
+```sh
+npm ci
+npm test
+mkdir -p workspace
+npm run lab
 ```
 
-## Taste Profile
+Open [the local lab](http://127.0.0.1:4173). Import a MIDI file or start a blank score. Choose a track and a grid size, then click to add or remove notes. Select the tracks to keep and export a new MIDI. Attach a matching audio render to follow playback. Files stay in your browser. The local server serves only the lab's assets.
 
-- Jazz-influenced: complex chord progressions, key changes, improvisation — all fine
-- Craziness is a feature, not a bug
-- Model learns the specific personal filter, not a genre average
-- Active learning: only surfaces uncertain tracks for manual rating over time
+The [recovered experiment hub](music-toolkit/chrome-music-lab/clone/) contains the original CSS illustrations and links to 14 Chrome Music Lab experiments. The [exercise catalog](music-toolkit/chrome-music-lab/experiments.json) connects each topic to local tools. External experiments require internet access. This project is independent of Google.
 
-## Stack
+## Use from any agent
 
-| Layer | Tool |
-|-------|------|
-| Generation | [gcui-art/suno-api](https://github.com/gcui-art/suno-api) (unofficial Suno wrapper) |
-| Player | Tone.js (already in this repo) |
-| Feature extraction | librosa (Python) |
-| Taste model | sklearn (start simple: k-NN or weighted average, upgrade later) |
-| Storage | SQLite |
-| Batch jobs | Overnight runner on M2 Mac |
-| Stitching | FFmpeg |
-| Distribution | YouTube Data API v3 + DistroKid ($22/yr) |
+Run `node src/cli.js help` to get JSON schemas for every command. Commands take one JSON object or `-` for standard input. Output is JSON. New exports have unique folders and leave the source in place.
 
-## Economics
-
-- Suno Premier: $30/mo → ~2,000 tracks/mo, commercial rights
-- DistroKid: ~$2/mo → unlimited streaming distribution
-- **Total: ~$35/mo**
-- YouTube monetization: ~$1-3 CPM (lofi/ambient)
-- Spotify: ~$0.003-0.005/stream
-- Break-even timeline: 6-18 months depending on growth
-
-## Directories
-
-```
-radio-player/   — browser UI, Tone.js playback + rating interface
-taste-engine/   — Python: feature extraction, SQLite, taste model
-generate/       — Suno API wrappers, batch generation scripts
-publish/        — YouTube + DistroKid upload automation
-legacy/         — original Tone.js hello world (2020)
+```sh
+# Put a recording or MIDI file you can use in workspace first.
+node src/cli.js list
+node src/cli.js analyze '{"file":"take.mid"}'
+node src/cli.js piano '{"file":"take.mid","simple":true}'
+node src/cli.js lessons '{"topic":"rhythm"}'
 ```
 
-## Original Experiment (2020)
+For MCP, launch `node /absolute/path/to/JavascriptMusic/src/mcp.js` over stdio. Use [the configuration example](docs/mcp.example.json), replacing all paths. For Codex:
 
-First attempt: single Middle C via Tone.js following a Medium tutorial.
-See `legacy/` — the seed of the idea.
+```sh
+codex mcp add javascriptmusic -- "$(command -v node)" "$PWD/src/mcp.js"
+```
+
+The default media folder is `workspace/` beside this README. Set `MUSIC_WORKSPACE` to a dedicated directory to change it. Both absolute and relative file arguments must resolve inside this folder. Keep private media out of Git. The server returns paths, measurements and track summaries. It has no publishing tool.
+
+| MCP tool | Purpose |
+| --- | --- |
+| `music_list` | Find recordings and scores in the workspace, 100 at a time |
+| `music_audio` | Inspect format, duration, loudness, dynamic range and true peak with FFmpeg |
+| `music_transcribe` | Start a local Dettato job on audio or video |
+| `music_status` | Resume a job by ID, even after disconnecting |
+| `music_analyze` | Inspect MIDI tracks, pitch classes, ranges, velocity, simultaneous notes and tempo events |
+| `music_select` | Export chosen MIDI tracks by zero-based index |
+| `music_import_score` | Encode explicit score data supplied by the musician as multitrack MIDI |
+| `music_piano` | Reduce pitched parts to bass and melody with optional close chord tones |
+| `music_render` | Render an existing MIDI to 48 kHz stereo, 24-bit WAV with static gain |
+| `music_hands` | Check how OpenPiano assigns notes and flag skipped or stretched notes |
+| `music_lessons` | Search practical exercises by topic or tool |
+
+The CLI uses the same names without the `music_` prefix. [AGENTS.md](AGENTS.md) describes a complete session and how to work with composition assets.
+
+## Optional engines
+
+**Transcription.** On macOS or Linux, install Git, curl, uv and FFmpeg. Run `./adapters/dettato/install.sh` once, or point `DETTATO_HOME` to your existing Dettato project containing `MCP/`, `Launcher/` and `Input/`. The installer checks out a specific [launcher](https://github.com/cocktailpeanut/dettato.pinokio) revision, pins [Dettato](https://github.com/kobimusic/dettato) and checks the four model downloads against a [manifest](adapters/dettato/Setup/models.json). The models run offline. Installation needs network access. Some Python dependencies are resolved at install time. The worker uses local FFmpeg and POSIX file locks. Test it with `adapters/dettato/MCP/.venv/bin/python adapters/dettato/MCP/test_mcp.py`.
+
+**Rendering.** Install FluidSynth and FFmpeg with ffprobe. On macOS, run `brew install fluid-synth ffmpeg`. Set `SOUNDFONT` to the absolute path of your General MIDI .sf2 file, or use TimGM6mb supplied by pretty_midi in the installed adapter. The renderer aims for −16 LUFS and reserves 2 dB of true peak headroom. It uses a constant gain to retain dynamics. Check the resulting file with `music_audio`. The sound bank changes the timbre. A MIDI voice part has no lyrics.
+
+**Virtual hands.** Use a trusted [OpenPiano](https://github.com/qiao/openpiano) checkout. The adapter was tested with revision `fd63b7a01c65d2092565641944ad454b2d78f7a4`. To install separately:
+
+```sh
+git clone https://github.com/qiao/openpiano.git adapters/openpiano
+git -C adapters/openpiano checkout --detach fd63b7a01c65d2092565641944ad454b2d78f7a4
+pnpm --dir adapters/openpiano install --frozen-lockfile
+export OPENPIANO_HOME="$PWD/adapters/openpiano"
+pnpm --dir "$OPENPIANO_HOME" dev
+```
+
+Load the reduced MIDI in OpenPiano, review its fingering, then use **Export video**. Include the project's sample and model credits when sharing. Check the separate licenses of every recording, score, SoundFont and sample set you use. This repository distributes code and setup instructions only.
+
+## Verification and scope
+
+`npm test` covers MIDI transformations, validation, workspace boundaries, lessons and MCP discovery. With the optional engines installed, run `npm run integration -- take.mid` to check a full local MIDI through the MCP client. This creates a reduction and WAV and verifies the retained notes against their original attacks.
+
+MIDI processing is designed for format 0 and 1 with musical ticks. The editor and reductions are for notes and instruments. Keep your original if it contains detailed controller automation, tempo nuances or custom metadata. Dettato transcriptions can mislabel instruments or miss notes. Their tempo grid may be an export convention. The piano reducer is a heuristic, and the hand count is a simulation.
+
+The [2020 Tone.js experiment](legacy/), [radio player](radio-player/), [taste engine](taste-engine/) and [original project plan](docs/original-vision.md) remain available. The older generator and publishing prototypes are separate from the local tools.

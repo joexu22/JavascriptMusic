@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Shared Piano",
+    "url": "https://musiclab.chromeexperiments.com/Shared-Piano/",
+    "concept": "Piano range",
+    "exercise": "Compare both piano parts in the roll. Where do their ranges overlap?",
+    "tools": [
+      "music_piano",
+      "music_analyze"
+    ]
+  },
+  {
+    "title": "Song Maker",
+    "url": "https://gweb-song-maker.appspot.com/",
+    "concept": "Song structure",
+    "exercise": "Import a supplied score and compare the number of attacks in successive phrases.",
+    "tools": [
+      "music_import_score",
+      "music_analyze"
+    ]
+  },
+  {
+    "title": "Rhythm",
+    "url": "https://musiclab.chromeexperiments.com/rhythm-service/",
+    "concept": "Rhythm",
+    "exercise": "Isolate the percussion track. Compare the spacing between strong and weak hits.",
+    "tools": [
+      "music_select",
+      "music_render"
+    ]
+  },
+  {
+    "title": "Spectrogram",
+    "url": "https://musiclab.chromeexperiments.com/spectrogram-service/",
+    "concept": "Frequency",
+    "exercise": "Listen to a bass stem and compare its register with the melody.",
+    "tools": [
+      "music_select",
+      "music_analyze",
+      "music_render"
+    ]
+  },
+  {
+    "title": "Sound Waves",
+    "url": "https://musiclab.chromeexperiments.com/soundwaves-service/",
+    "concept": "Waveform",
+    "exercise": "Compare two renders of the same notes with different local SoundFonts.",
+    "tools": [
+      "music_render"
+    ]
+  },
+  {
+    "title": "Arpeggios",
+    "url": "https://musiclab.chromeexperiments.com/arpeggios-service/",
+    "concept": "Arpeggios",
+    "exercise": "Find a group of staggered notes. Compare its pitch span with a simultaneous chord.",
+    "tools": [
+      "music_analyze"
+    ]
+  },
+  {
+    "title": "Kandinsky",
+    "url": "https://musiclab.chromeexperiments.com/kandinsky-service/",
+    "concept": "Shapes and pitch",
+    "exercise": "Use the roll to follow rising lines and repeated shapes across tracks.",
+    "tools": [
+      "music_analyze"
+    ]
+  },
+  {
+    "title": "Voice Spinner",
+    "url": "https://musiclab.chromeexperiments.com/voicespinner-service/",
+    "concept": "Voice",
+    "exercise": "Inspect the range of a transcribed vocal line. Check where the instrument classifier switches.",
+    "tools": [
+      "music_transcribe",
+      "music_analyze"
+    ]
+  },
+  {
+    "title": "Harmonics",
+    "url": "https://musiclab.chromeexperiments.com/harmonics-service/",
+    "concept": "Overtones",
+    "exercise": "Compare the timbre of the same passage before and after piano reduction.",
+    "tools": [
+      "music_piano",
+      "music_render"
+    ]
+  },
+  {
+    "title": "Piano Roll",
+    "url": "https://musiclab.chromeexperiments.com/pianoroll-service/",
+    "concept": "Piano roll",
+    "exercise": "Use the track toggles to separate a melody from its accompaniment.",
+    "tools": [
+      "music_select"
+    ]
+  },
+  {
+    "title": "Oscillators",
+    "url": "https://musiclab.chromeexperiments.com/oscillators-service/",
+    "concept": "Oscillators",
+    "exercise": "Compare the sound of two existing single-note recordings at the same pitch.",
+    "tools": [
+      "music_render"
+    ]
+  },
+  {
+    "title": "Strings",
+    "url": "https://musiclab.chromeexperiments.com/strings-service/",
+    "concept": "Strings",
+    "exercise": "Isolate a string part and compare its sustained notes with the piano version.",
+    "tools": [
+      "music_select",
+      "music_piano"
+    ]
+  },
+  {
+    "title": "Melody Maker",
+    "url": "https://musiclab.chromeexperiments.com/melodymaker-service/",
+    "concept": "Melody",
+    "exercise": "Identify the lead by ear. Pass its track index to the piano tool and compare.",
+    "tools": [
+      "music_analyze",
+      "music_piano"
+    ]
+  },
+  {
+    "title": "Chords",
+    "url": "https://musiclab.chromeexperiments.com/chords-service/",
+    "concept": "Chords",
+    "exercise": "Compare full and simple reductions. Identify which inner tones were removed.",
+    "tools": [
+      "music_piano",
+      "music_analyze"
+    ]
+  }
+]
